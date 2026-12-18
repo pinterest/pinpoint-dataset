@@ -1,0 +1,14 @@
+# Environment used for the BGE-VL rows of the baseline table (Python 3.11, CUDA 12.4).
+# BGE-VL-MLLM's remote code fails on newer transformers ("no attribute 'image_newline'").
+# pip install -r baselines/requirements-bge-vl.txt --extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.46.3
+accelerate==1.2.1
+faiss-cpu==1.16.1
+numpy==1.26.4
+pandas==3.0.6
+pyarrow==17.0.0
+pillow==13.0.0
+requests==2.34.2
+tqdm==4.70.2

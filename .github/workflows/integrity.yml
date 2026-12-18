@@ -1,0 +1,25 @@
+name: dataset-integrity
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-eval.txt
+      - name: Dataset invariants
+        run: python validate_dataset.py
+      - name: Dataset rebuilds from earlier releases
+        run: python build_dataset.py --check
+      - name: metrics.csv regenerates from standardized_results
+        run: |
+          python evaluate.py --results_dir standardized_results --output /tmp/metrics.csv
+          diff metrics.csv /tmp/metrics.csv

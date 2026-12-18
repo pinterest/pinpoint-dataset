@@ -1,0 +1,214 @@
+query_id,decision,reason
+query_00221,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00222,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00223,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00224,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00225,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00226,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00227,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00228,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00229,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00230,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00231,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_00232,keep,two near-identical reference photos with the same intent (brick facades -> brick flooring); labels fit both
+query_01344,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01345,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01346,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01347,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01348,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01349,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01350,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01351,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01352,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01353,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01354,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01355,keep,two paraphrase sets of the same intent (velvet blazer); labels fit both
+query_01468,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01469,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01470,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01471,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01472,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01473,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01474,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01475,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01476,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01477,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01478,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01479,keep,two paraphrase sets of the same intent (intimate wedding setting); labels fit both
+query_01492,keep,owner of the shared labels (fabric restyled with the reference aesthetic)
+query_01493,keep,owner of the shared labels (fabric restyled with the reference aesthetic)
+query_01494,keep,owner of the shared labels (fabric restyled with the reference aesthetic)
+query_01495,keep,owner of the shared labels (fabric restyled with the reference aesthetic)
+query_01496,keep,owner of the shared labels (fabric restyled with the reference aesthetic)
+query_01497,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01498,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01499,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01500,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01501,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01502,drop,labels are those of query_01492-01496 (fabric restyled with the reference aesthetic); this intent asks for indoor drapes
+query_01581,keep,owner of the shared labels (kitchen in this palette)
+query_01582,keep,owner of the shared labels (kitchen in this palette)
+query_01583,keep,owner of the shared labels (kitchen in this palette)
+query_01584,keep,owner of the shared labels (kitchen in this palette)
+query_01585,keep,owner of the shared labels (kitchen in this palette)
+query_01586,keep,owner of the shared labels (kitchen in this palette)
+query_01671,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01672,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01673,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01674,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01675,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01676,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01677,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01678,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01679,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01680,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01681,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01682,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01683,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01684,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01685,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01686,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01687,keep,three paraphrase sets of the same intent (room in the palette of the reference); labels fit all
+query_01968,keep,owner of the shared labels (black hoop earrings)
+query_01969,keep,owner of the shared labels (black hoop earrings)
+query_01970,keep,owner of the shared labels (black hoop earrings)
+query_01971,keep,owner of the shared labels (black hoop earrings)
+query_01972,keep,owner of the shared labels (black hoop earrings)
+query_01973,keep,owner of the shared labels (black hoop earrings)
+query_01974,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_01975,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_01976,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_01977,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_01978,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_01979,drop,labels are those of query_01968-01973 (black hoop earrings); this intent asks for pattern-aesthetic accessories
+query_02064,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02065,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02066,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02067,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02068,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02069,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02070,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02071,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02072,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02073,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02074,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02075,keep,two near-identical reference photos with the same intent (smoothie bowls -> where to buy); labels fit both
+query_02124,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02125,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02126,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02127,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02128,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02129,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02130,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02131,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02132,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02133,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02134,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02135,keep,two near-identical reference photos with the same intent (green velvet sofas -> outfit); labels fit both
+query_02280,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02281,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02282,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02283,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02284,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02285,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02286,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02287,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02288,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02289,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02290,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02291,keep,two near-identical reference photos with the same intent (minimalist kitchen); labels fit both
+query_02608,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02609,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02610,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02611,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02612,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02613,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02614,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02615,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02616,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02617,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02618,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02619,keep,two near-identical reference photos with the same intent (tornado photos -> spiral pendant); labels fit both
+query_02890,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_02891,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_02892,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_02893,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_02894,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_02895,drop,labels are those of query_01581-01586 (kitchen in this palette); this intent asks for a sleeveless top
+query_03136,keep,owner of the shared labels (candle in a bold hue)
+query_03137,keep,owner of the shared labels (candle in a bold hue)
+query_03138,keep,owner of the shared labels (candle in a bold hue)
+query_03139,keep,owner of the shared labels (candle in a bold hue)
+query_03140,keep,owner of the shared labels (candle in a bold hue)
+query_03141,keep,owner of the shared labels (candle in a bold hue)
+query_03142,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_03143,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_03144,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_03145,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_03146,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_03147,drop,labels are those of query_03136-03141 (candle in a bold solid hue); this intent asks for vibrant patterns
+query_04411,keep,owner of the shared labels (green shirt)
+query_04412,keep,owner of the shared labels (green shirt)
+query_04413,keep,owner of the shared labels (green shirt)
+query_04414,keep,owner of the shared labels (green shirt)
+query_04415,keep,owner of the shared labels (green shirt)
+query_04416,keep,owner of the shared labels (green shirt)
+query_04417,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04418,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04419,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04420,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04421,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04422,drop,"labels are those of query_04411-04416 (green shirt); this intent asks for a cobalt-blue shirt, and a cobalt shirt is listed as a negative"
+query_04447,keep,owner of the shared labels (cream pants)
+query_04448,keep,owner of the shared labels (cream pants)
+query_04449,keep,owner of the shared labels (cream pants)
+query_04450,keep,owner of the shared labels (cream pants)
+query_04451,keep,owner of the shared labels (cream pants)
+query_04452,keep,owner of the shared labels (cream pants)
+query_04459,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04460,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04461,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04462,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04463,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04464,drop,"labels are those of query_04447-04452 (cream pants); this intent asks for black pants, and black pants are listed as negatives"
+query_04704,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04705,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04706,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04707,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04708,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04709,drop,labels are those of query_04447-04452 (cream pants); this intent asks for a person wearing similar pants
+query_04896,keep,owner of the shared labels (house in a Southwestern desert)
+query_04897,keep,owner of the shared labels (house in a Southwestern desert)
+query_04898,keep,owner of the shared labels (house in a Southwestern desert)
+query_04899,keep,owner of the shared labels (house in a Southwestern desert)
+query_04900,keep,owner of the shared labels (house in a Southwestern desert)
+query_04901,keep,owner of the shared labels (house in a Southwestern desert)
+query_04902,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04903,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04904,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04905,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04906,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04907,drop,labels are those of query_04896-04901 (house in a Southwestern desert); this intent asks for the view from the porch
+query_04908,keep,owner of the shared labels (larger sectional)
+query_04909,keep,owner of the shared labels (larger sectional)
+query_04910,keep,owner of the shared labels (larger sectional)
+query_04911,keep,owner of the shared labels (larger sectional)
+query_04912,keep,owner of the shared labels (larger sectional)
+query_04913,keep,owner of the shared labels (larger sectional)
+query_04914,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_04915,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_04916,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_04917,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_04918,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_04919,drop,"labels are those of query_04908-04913 (larger sectional); this intent asks for a loveseat, and loveseats are listed as negatives"
+query_05302,drop,"multi-image query asking for a floral blouse, labeled with the jellyfish paintings of query_06143-06148"
+query_05303,drop,"multi-image query asking for a floral blouse, labeled with the jellyfish paintings of query_06143-06148"
+query_05304,drop,"multi-image query asking for a floral blouse, labeled with the jellyfish paintings of query_06143-06148"
+query_05306,drop,"multi-image query asking for a floral blouse, labeled with the jellyfish paintings of query_06143-06148"
+query_05307,drop,"multi-image query asking for a floral blouse, labeled with the jellyfish paintings of query_06143-06148"
+query_06143,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
+query_06144,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
+query_06145,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
+query_06146,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
+query_06147,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
+query_06148,keep,owner of the shared labels (painting in the aesthetic of the reference artwork)
