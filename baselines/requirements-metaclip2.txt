@@ -1,5 +1,5 @@
 # Environment used for the MetaCLIP2 rows of the baseline table (Python 3.14, CUDA 13.0).
-torch==2.11.0
+torch==2.13.0
 open-clip-torch==3.3.0
 faiss-cpu==1.13.2
 numpy==2.4.4
