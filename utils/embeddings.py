@@ -64,14 +64,15 @@ def get_query_embedding(
                 # Handle second image if present
                 if image_signature2:
                     image2 = load_image(image_signature2)
-                    if image2 is not None:
-                        image2_tensor = preprocess(image2).unsqueeze(0)
-                        image2_tensor = image2_tensor.to(device)
-                        image2_features = model.encode_image(image2_tensor)
-                        image2_features = F.normalize(image2_features, dim=-1)
-                        # Average the two image embeddings
-                        image_features = (image_features + image2_features) / 2
-                        image_features = F.normalize(image_features, dim=-1)
+                    if image2 is None:
+                        return None
+                    image2_tensor = preprocess(image2).unsqueeze(0)
+                    image2_tensor = image2_tensor.to(device)
+                    image2_features = model.encode_image(image2_tensor)
+                    image2_features = F.normalize(image2_features, dim=-1)
+                    # Average the two image embeddings
+                    image_features = (image_features + image2_features) / 2
+                    image_features = F.normalize(image_features, dim=-1)
 
                 if mode == "image_only":
                     query_embedding = image_features

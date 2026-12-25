@@ -39,6 +39,7 @@ import json
 import math
 import warnings
 from abc import ABC, abstractmethod
+from concurrent.futures import ThreadPoolExecutor
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
@@ -97,6 +98,7 @@ def build_messages(
     instruction: str,
     query_image_url: str,
     candidate_image_url: str,
+    query_image2_url: Optional[str] = None,
 ) -> List[Dict]:
     """
     Build the VLM message payload for scoring a single candidate.
@@ -104,8 +106,17 @@ def build_messages(
     The message structure places the system prompt, base instructions,
     query context, and reference image in a shared prefix, with only
     the candidate image varying. This layout is optimized for KV-cache
-    reuse when scoring multiple candidates for the same query.
+    reuse when scoring multiple candidates for the same query. Multi-image
+    queries pass the second reference image as `query_image2_url`.
     """
+    reference_images = [
+        {"type": "image_url", "image_url": {"url": query_image_url}},
+    ]
+    if query_image2_url:
+        reference_images += [
+            {"type": "text", "text": "**Second Reference Image:**"},
+            {"type": "image_url", "image_url": {"url": query_image2_url}},
+        ]
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
@@ -128,10 +139,8 @@ def build_messages(
                         f'**Reference Image:**'
                     ),
                 },
-                {
-                    "type": "image_url",
-                    "image_url": {"url": query_image_url},
-                },
+                *reference_images,
+                {"type": "text", "text": "**Candidate Image:**"},
                 {
                     "type": "image_url",
                     "image_url": {"url": candidate_image_url},
@@ -239,7 +248,7 @@ class OpenAICompatibleClient(VLMClient):
             status_forcelist=[429, 500, 502, 503, 504],
             allowed_methods=["POST"],
         )
-        adapter = HTTPAdapter(pool_connections=10, pool_maxsize=20,
+        adapter = HTTPAdapter(pool_connections=10, pool_maxsize=256,
                               max_retries=retry)
         self.session.mount("http://", adapter)
         self.session.mount("https://", adapter)
@@ -279,6 +288,7 @@ def rerank_query(
     instruction: str,
     query_image_sig: str,
     candidate_sigs: List[str],
+    query_image2_sig: Optional[str] = None,
 ) -> Tuple[List[str], List[Optional[float]]]:
     """
     Rerank candidates for a single query using VLM logit scores.
@@ -287,11 +297,14 @@ def rerank_query(
         Tuple of (reranked_signatures, scores).
     """
     query_url = signature_to_url(query_image_sig)
+    query2_url = (signature_to_url(query_image2_sig)
+                  if query_image2_sig else None)
     scores: List[Optional[float]] = []
 
     for sig in candidate_sigs:
         candidate_url = signature_to_url(sig)
-        messages = build_messages(instruction, query_url, candidate_url)
+        messages = build_messages(instruction, query_url, candidate_url,
+                                  query_image2_url=query2_url)
         scores.append(client.score_candidate(messages))
 
     paired = list(zip(candidate_sigs, scores))
@@ -306,6 +319,8 @@ def rerank_results(
     results: Dict,
     gt_df: pd.DataFrame,
     top_n: int = 20,
+    num_workers: int = 1,
+    scores_out: Optional[Dict] = None,
 ) -> Dict:
     """
     Rerank all queries in a results file.
@@ -316,6 +331,10 @@ def rerank_results(
         gt_df: Ground truth DataFrame with query metadata.
         top_n: Number of top candidates to rerank per query. Remaining
             candidates are appended in their original order.
+        num_workers: Number of queries scored concurrently.
+        scores_out: If given, filled with {query_id: {"candidates": [...],
+            "scores": [...]}} in retrieval order; a score of None means the
+            VLM call failed and the candidate was ranked last.
 
     Returns:
         Reranked results dict in the same format as the input.
@@ -327,30 +346,46 @@ def rerank_results(
         if qid not in query_lookup:
             query_lookup[qid] = row
 
-    reranked = {}
-    for qid in tqdm(results, desc="Reranking"):
+    def rerank_one(qid: str) -> Tuple[List[str], Dict]:
         retrieved = results[qid].get("retrieved_items", [])
         row = query_lookup.get(qid)
-
         if not retrieved or row is None:
-            reranked[qid] = {"retrieved_items": retrieved}
-            continue
+            return retrieved, None
 
         instruction = row.get("instruction", "")
         query_sig = row.get("query_image_signature")
-
         if not instruction or not query_sig:
-            reranked[qid] = {"retrieved_items": retrieved}
-            continue
+            return retrieved, None
 
-        to_rerank = retrieved[:top_n]
-        remainder = retrieved[top_n:]
+        query_sig2 = row.get("query_image_signature2")
+        if not isinstance(query_sig2, str) or query_sig2 in ("", "None"):
+            query_sig2 = None
 
-        reranked_sigs, _ = rerank_query(
-            client, instruction, query_sig, to_rerank
+        reranked_sigs, scores = rerank_query(
+            client, instruction, query_sig, retrieved[:top_n],
+            query_image2_sig=query_sig2,
         )
+        by_sig = dict(zip(reranked_sigs, scores))
+        record = {"candidates": retrieved[:top_n],
+                  "scores": [by_sig[s] for s in retrieved[:top_n]]}
+        return reranked_sigs + retrieved[top_n:], record
 
-        reranked[qid] = {"retrieved_items": reranked_sigs + remainder}
+    with ThreadPoolExecutor(max_workers=num_workers) as pool:
+        ranked = list(tqdm(pool.map(rerank_one, results), total=len(results),
+                           desc="Reranking"))
+    reranked = {qid: {"retrieved_items": items}
+                for qid, (items, _) in zip(results, ranked)}
+
+    records = {qid: rec for qid, (_, rec) in zip(results, ranked)
+               if rec is not None}
+    scored = sum(len(r["scores"]) for r in records.values())
+    failed = sum(s is None for r in records.values() for s in r["scores"])
+    skipped = len(results) - len(records)
+    print(f"Scored {scored - failed}/{scored} candidates; {failed} VLM calls "
+          f"failed and were ranked last; {skipped} queries left in "
+          f"retrieval order (no results or no query metadata)")
+    if scores_out is not None:
+        scores_out.update(records)
 
     return reranked
 
@@ -386,6 +421,12 @@ def main():
     parser.add_argument(
         "--timeout", type=int, default=30,
         help="API request timeout in seconds (default: 30)")
+    parser.add_argument(
+        "--num_workers", type=int, default=1,
+        help="Number of queries scored concurrently (default: 1)")
+    parser.add_argument(
+        "--scores_output", type=str, default=None,
+        help="Optional path to save every candidate's VLM score")
 
     args = parser.parse_args()
 
@@ -404,11 +445,16 @@ def main():
     )
     print(f"Using model: {args.model} at {args.api_base}")
 
-    reranked = rerank_results(client, results, gt_df, top_n=args.top_n)
+    scores = {}
+    reranked = rerank_results(client, results, gt_df, top_n=args.top_n,
+                              num_workers=args.num_workers, scores_out=scores)
 
     print(f"Saving reranked results to {args.output}")
     with open(args.output, "w") as f:
-        json.dump(reranked, f, indent=2)
+        json.dump(reranked, f)
+    if args.scores_output:
+        with open(args.scores_output, "w") as f:
+            json.dump(scores, f)
 
     print(f"Done. {len(reranked)} queries reranked.")
 

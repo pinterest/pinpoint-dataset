@@ -26,6 +26,7 @@ Output:
 import argparse
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -39,6 +40,12 @@ from tqdm import tqdm
 from utils.dataset import ImageDataset
 from utils.faiss_utils import save_faiss_index
 from utils.model_loader import get_embedding_dimension, load_model
+
+
+def to_signature(identifier: str) -> str:
+    """Index local files or URLs of Pinterest images by their signature."""
+    stem = Path(identifier).stem
+    return stem if re.fullmatch(r"[0-9a-f]{32}", stem) else identifier
 
 
 def build_faiss_index(
@@ -90,6 +97,7 @@ def build_faiss_index(
     all_embeddings = []
     all_identifiers = []
     processed_identifiers = set()
+    failed_images = []
 
     if os.path.exists(checkpoint_path):
         print(f"Loading checkpoint from {checkpoint_path}")
@@ -98,6 +106,8 @@ def build_faiss_index(
         all_identifiers = checkpoint["identifiers"].tolist()
         start_batch = checkpoint["batch_idx"] + 1
         processed_identifiers = set(all_identifiers)
+        if "failed" in checkpoint:
+            failed_images = checkpoint["failed"].tolist()
         print(f"Resuming from batch {start_batch}, "
               f"{len(all_identifiers)} images processed")
 
@@ -115,6 +125,8 @@ def build_faiss_index(
             valid_indices = [
                 i for i, success in enumerate(success_flags) if success
             ]
+            failed_images += [identifiers[i] for i, success
+                              in enumerate(success_flags) if not success]
 
             if valid_indices:
                 valid_images = images[valid_indices].to(device)
@@ -127,15 +139,15 @@ def build_faiss_index(
                     image_features = image_features.cpu().numpy()
 
                     for i, idx in enumerate(valid_indices):
-                        identifier = identifiers[idx]
+                        identifier = to_signature(identifiers[idx])
                         if identifier not in processed_identifiers:
                             all_embeddings.append(image_features[i])
                             all_identifiers.append(identifier)
                             processed_identifiers.add(identifier)
 
                 except Exception as e:
-                    print(f"Error processing batch {batch_idx}: {e}")
-                    continue
+                    raise RuntimeError(
+                        f"Error processing batch {batch_idx}") from e
 
             # Save checkpoint periodically
             if (batch_idx + 1) % checkpoint_interval == 0:
@@ -144,6 +156,7 @@ def build_faiss_index(
                     checkpoint_path,
                     embeddings=np.array(all_embeddings),
                     identifiers=np.array(all_identifiers),
+                    failed=np.array(failed_images),
                     batch_idx=batch_idx
                 )
 
@@ -165,8 +178,14 @@ def build_faiss_index(
         "embedding_dim": embedding_dim,
         "num_images": len(identifiers_array),
         "creation_date": datetime.now().isoformat(),
-        "image_list_file": image_list_path
+        "image_list_file": image_list_path,
+        "num_failed_images": len(failed_images),
     }
+    with open(Path(output_dir) / "failed_images.txt", "w") as f:
+        f.writelines(f"{x}\n" for x in failed_images)
+    if failed_images:
+        print(f"⚠️  {len(failed_images)} images could not be loaded and are "
+              f"not indexed; see {Path(output_dir) / 'failed_images.txt'}")
 
     save_faiss_index(index, identifiers_array, Path(output_dir), metadata)
 

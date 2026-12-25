@@ -208,6 +208,9 @@ def run_retrieval(
     print(f"\n✅ Retrieval complete!")
     print(f"Total queries: {len(all_results)}")
     print(f"Successful: {successful}")
+    if successful < len(all_results):
+        print(f"⚠️  {len(all_results) - successful} queries have no results "
+              f"(image or text could not be loaded) and will score 0")
     print(f"Results saved to: {output_file}")
 
 
