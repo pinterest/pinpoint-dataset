@@ -4,7 +4,7 @@ open-clip-torch==3.3.0
 faiss-cpu==1.13.2
 numpy==2.4.4
 pandas==2.3.0
-pyarrow==24.0.0
+pyarrow==23.0.1
 pillow==12.1.1
 requests==2.32.5
 tqdm==4.66.3
